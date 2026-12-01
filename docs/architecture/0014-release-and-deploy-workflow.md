@@ -16,7 +16,7 @@ several constraints accumulated across previous ADRs and the PRD:
    metadata (`ldflags`) and verifiable checksums. Manual `go build` on a developer machine
    is not reproducible enough.
 
-2. **Keep the VM clean.** The HomeLab VM (`100.95.242.72` via Tailscale, the canonical
+2. **Keep the VM clean.** The HomeLab VM (reached over Tailscale, the canonical
    deployment target for this project) must not require a Go toolchain, C toolchain, or
    Docker daemon at runtime. The install path should download a prebuilt binary over HTTPS
    and register it as a user-level service. This aligns with
@@ -323,7 +323,7 @@ the binary's fixed `.env` path, `%USERPROFILE%\.config\mcp-appointments-crm\.env
 
 | Alternative | Why rejected |
 |---|---|
-| **Only `go install` everywhere** | Forces a Go toolchain on every VM, including the HomeLab Linux VM (`100.95.242.72`) and every clean Ubuntu VPS. Contradicts "VM clean" and PRD O2 (< 5 min). Unix users expect a prebuilt binary. |
+| **Only `go install` everywhere** | Forces a Go toolchain on every VM, including the HomeLab Linux VM (reached over Tailscale) and every clean Ubuntu VPS. Contradicts "VM clean" and PRD O2 (< 5 min). Unix users expect a prebuilt binary. |
 | **Only prebuilt EXE + code-signing cert** | Requires purchasing and renewing an OV/EV cert (cost + identity vetting + HSM for EV), still needs reputation warm-up, and does not remove MotW — it only changes the SmartScreen dialog from "Unknown" to the org name. Overkill for a single-operator self-hosted tool at v1.0. |
 | **Docker / Docker Compose** | Rejected globally by ADR-0001 (pure-Go binary, loopback transport, direct SQLite filesystem access, no isolation benefit, contradicts "lightweight"). Adds a daemon and image CVE surface for no gain. |
 | **Manual `scp` / `sftp` deploy** | Not reproducible, no checksums, no version ldflags, no service registration, no health check, no rollback story. |

@@ -169,14 +169,14 @@ curl -fsSL https://raw.githubusercontent.com/egkike/mcp-appointments-crm/main/sc
 #   curl -fsSLO https://raw.githubusercontent.com/egkike/mcp-appointments-crm/main/scripts/install.sh && bash install.sh
 ```
 
-### HomeLab VM example (Tailscale `100.95.242.72`)
+### HomeLab VM example (over Tailscale)
 
 The canonical deployment for this project is the Linux HomeLab VM reachable over
 Tailscale. No Go toolchain is required on the VM.
 
 ```bash
 # from your workstation, over Tailscale
-ssh kike@100.95.242.72
+ssh <user>@<homelab-tailscale-ip>
 
 # on the VM - run the installer, pinned (the wizard step must run earlier in a real
 # terminal; see docs/installation.md)

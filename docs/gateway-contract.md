@@ -140,7 +140,7 @@ TUI option 7 writes these into `mcp_servers.mcp-appointments.env` in `~/.hermes/
 
 | # | Step | Contract | Verifiable post-condition |
 |---|---|---|---|
-| 1 | Transfer Ownership demo → real phone (`+5491100000000` → `+5492617132740` via `admin tui`, §7.1) | single-owner invariant holds through the two-step transfer | the successor resolves as `owner`; audit entry recorded |
+| 1 | Transfer Ownership demo → real phone (`+5491100000000` → `<owner-phone>` via `admin tui`, §7.1) | single-owner invariant holds through the two-step transfer | the successor resolves as `owner`; audit entry recorded |
 | 2 | `messenger_platform` → `whatsapp` (§7.2) | via `update_business_profile` | `get_business_profile` reads `whatsapp` + business `messenger_id` |
 | 3 | Re-run TUI option 7 to cascade skill v1.1 | explicit consent on `SkillStateModified` (friction note below) | installed skill renders v1.1; owner-bot keys written with the **real** phone |
 | 4 | Data bootstrap: specialties (S8.1, below) | via owner chat or owner tools | `search_professionals_advanced(service_id)` returns the loaded relations |
