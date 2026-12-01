@@ -83,7 +83,7 @@ func TestWriteAllowlistAdvisory(t *testing.T) {
 		{
 			name: "command failure falls back to the generic advisory",
 			run: func(_ context.Context, _ string) (string, error) {
-				return "boom: /home/kike/.hermes/config.yaml is corrupt", errors.New("exit status 1")
+				return "boom: /home/demo/.hermes/config.yaml is corrupt", errors.New("exit status 1")
 			},
 			wantContain: []string{"no se pudo auditar"},
 			wantOmit:    []string{"mínima ✓", "hermes tools disable", "config.yaml"},

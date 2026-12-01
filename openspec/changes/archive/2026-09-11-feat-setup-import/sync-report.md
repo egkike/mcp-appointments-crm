@@ -5,7 +5,7 @@
 > **Date:** 2026-09-11
 > **Attempt token:** `sha256:ee05c215cf4a1a1b26cf19c273f8fc9350e27d03223c5a0b121ec02501fd1dd` · **Request ID:** `req-sync-20260911-01` · **Work-unit:** `sync-canonical-specs`
 > **skill_resolution:** `paths-injected` (`cognitive-doc-design`)
-> **artifactStore:** `openspec` · **workspaceRoot:** `/home/kike/Documentos/Kike/Desarrollos_Software/Proyectos/Mcps/mcp-appointments-crm`
+> **artifactStore:** `openspec` · **workspaceRoot:** `<repo-root>`
 > **Verify prerequisite:** `gentle-ai.verify-result/v1` · `verdict: pass` · `12/12 requirements, 29/29 scenarios` · `build OK` · `go test -race OK`
 
 Sync promoted the two `feat-setup-import` delta specs into `openspec/specs/` and resolved the **RD-7 canonical drift** — `business-profile` now pins the numeric-string `business_hours` contract (`"1"`..`"7"`, missing = closed) that the shipped `BusinessProfile` entity and seeder actually use. No re-seed or destructive delta required; next step is `sdd-archive`.
@@ -135,8 +135,8 @@ All other `business-profile` requirements unchanged (Singleton row constraint, L
   "isNonAuthoritative": false,
   "actionContext": {
     "mode": "repo-local",
-    "workspaceRoot": "/home/kike/Documentos/Kike/Desarrollos_Software/Proyectos/Mcps/mcp-appointments-crm",
-    "allowedEditRoots": ["/home/kike/Documentos/Kike/Desarrollos_Software/Proyectos/Mcps/mcp-appointments-crm"],
+    "workspaceRoot": "<repo-root>",
+    "allowedEditRoots": ["<repo-root>"],
     "warnings": []
   }
 }

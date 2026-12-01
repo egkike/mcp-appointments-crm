@@ -201,7 +201,7 @@ Ambos pasos son capacidades **existentes** (E14, E15); el change sólo los orden
 
 | # | Paso | Quién | Post-condición verificable |
 |---|---|---|---|
-| 1 | `mcp-server admin tui` → **Transferir ownership** → teléfono real `+5492617132740` + nombre visible | owner (hands) | el sucesor resuelve como `owner`; el invariante de owner único se mantiene durante la transferencia en dos pasos; queda entrada de auditoría de transferencia |
+| 1 | `mcp-server admin tui` → **Transferir ownership** → teléfono real `<owner-phone>` + nombre visible | owner (hands) | el sucesor resuelve como `owner`; el invariante de owner único se mantiene durante la transferencia en dos pasos; queda entrada de auditoría de transferencia |
 | 2 | `update_business_profile` con `messenger_platform: "whatsapp"` y `messenger_id` = número del negocio | persona owner por chat, o tools/TUI | `get_business_profile` devuelve `messenger_platform = whatsapp` y `messenger_id` = número del negocio |
 | 3 | Re-ejecutar la opción 7 "Configurar Hermes" (cascade de skill, §6) | owner (hands) | skill instalada = render de v1.1; claves del owner-bot escritas con el teléfono **real** |
 | 4 | Smoke mínimo de persona | owner | ver §5.3 |

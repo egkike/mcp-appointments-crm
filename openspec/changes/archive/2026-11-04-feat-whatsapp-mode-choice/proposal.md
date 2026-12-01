@@ -77,7 +77,7 @@ quedan formales en el contrato. Cero cambios de Go, cero servicios nuevos.
   número del bot; `:230` (C5) proyección bot-side yaPublicado.
 - E5: `docs/PRD.md:209` — schema `messenger_platform` CHECK (`whatsapp|telegram|NULL`).
 - E6: smoke 2026-11-01 (backlog, reporte del onboarding) — modo A corrido
-  end-to-end: `messenger_id` = `+5492617132740` con self-chat; persona owner
+  end-to-end: `messenger_id` = `<owner-phone>` con self-chat; persona owner
   activa; S7a chain MCP; fail-closed humano registrando un bypass (v1.1.1).
 - E7: `setup/templates/recepcionista-negocio/SKILL.md:26-36` — la tabla de
   selección de persona es por canal + rol resuelto; invariante que este change

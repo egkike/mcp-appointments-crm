@@ -68,7 +68,7 @@ Eso contradice la razón de ser del canal: el owner habilitó Telegram exactamen
 
 ### S5 — Pasos de operador (Transfer Ownership + `messenger_platform`)
 
-- **Deliverable:** runbook exacto: Transfer Ownership del owner demo (`+5491100000000`) al teléfono real (`+5492617132740`) por la TUI de administración, y luego `messenger_platform` → `whatsapp` en el perfil del negocio vía `update_business_profile`, con post-condiciones verificables.
+- **Deliverable:** runbook exacto: Transfer Ownership del owner demo (`+5491100000000`) al teléfono real (`<owner-phone>`) por la TUI de administración, y luego `messenger_platform` → `whatsapp` en el perfil del negocio vía `update_business_profile`, con post-condiciones verificables.
 - **Evidencia actual:** ambos pasos ya están documentados como capacidades existentes (`docs/gateway-contract.md:82-96`); no requieren código nuevo.
 
 ### S6 — Re-aplicación en cascada de la skill v1.1

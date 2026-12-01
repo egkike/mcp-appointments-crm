@@ -1,17 +1,17 @@
 # Demo Plan — staging en HomeLab VM (Fase N)
 
-> **Objetivo**: dejar `ubuntu-server-kike` como instancia demo permanente de
+> **Objetivo**: dejar `<homelab-vm>` como instancia demo permanente de
 > `mcp-appointments-crm` y validar allí cada entrega (empezando por Fase 5).
 > **Alcance**: operativo, no es SDD — no diseña ni implementa producto, solo
 > define cómo probar lo ya mergeado en un entorno real.
-> **Dueño**: Kike. **VM**: `Ubuntu-Server-Kike` (VirtualBox, Ubuntu 26.04.1).
+> **Dueño**: owner. **VM**: `<homelab-vm>` (VirtualBox, Ubuntu 26.04.1).
 
 ## Precondiciones (verificadas 2026-09-06 vía SSH)
 
 | # | Condición | Estado |
 |---|-----------|--------|
-| P1 | Acceso SSH `kike@100.95.242.72` (Tailscale) + fallback `192.168.100.192`, clave sin pass, sudo NOPASSWD | ✅ |
-| P2 | `loginctl show-user kike -p Linger` → `Linger=yes` | ✅ |
+| P1 | Acceso SSH al VM del homelab vía Tailscale — credenciales, hosts y nombres de cuenta no se registran en el repositorio | ✅ |
+| P2 | `loginctl show-user <user> -p Linger` → `Linger=yes` | ✅ |
 | P3 | Puerto `3001` libre (`ss -tlnp`) | ✅ (re-chequear antes de cada corrida) |
 | P4 | `sqlite3` CLI ≥ 3.46 (`sqlite3 --version`) | ✅ 3.46.1 |
 | P5 | Espacio en host para snapshot (`df -h ~/VirtualBox\ VMs`) | ✅ 576 GB libres |
@@ -25,15 +25,15 @@ ficticios, siempre).
 
 ```bash
 # VM prendida: pausa de segundos, incluye RAM. VM apagada: solo disco, más liviano.
-VBoxManage snapshot "Ubuntu-Server-Kike" take "pre-demo-fase5" \
+VBoxManage snapshot "<homelab-vm>" take "pre-demo-fase5" \
   --description "Pre-demo mcp-appointments-crm Fase 5. Ubuntu 26.04.1 + Hermes gateway + hardening al 2026-09-06."
-VBoxManage snapshot "Ubuntu-Server-Kike" list   # confirmar
+VBoxManage snapshot "<homelab-vm>" list   # confirmar
 ```
 
 Rollback (destructivo hacia adelante — tomar otro snapshot antes si la demo evolucionó):
 
 ```bash
-VBoxManage snapshot "Ubuntu-Server-Kike" restore "pre-demo-fase5"
+VBoxManage snapshot "<homelab-vm>" restore "pre-demo-fase5"
 ```
 
 ## Paso 1 — Build + primer release `v0.3.0`
@@ -127,7 +127,7 @@ Criterio: exit 0 y tiempo total < 5 minutos (DoD 1).
 | DoD | Comando (en la VM) | Esperado |
 |-----|--------------------|----------|
 | 5 | `systemctl --user is-active mcp-appointments-crm` | `active` |
-| 6 | `loginctl show-user kike -p Linger` | `Linger=yes` |
+| 6 | `loginctl show-user <user> -p Linger` | `Linger=yes` |
 | 1 | `curl --fail http://127.0.0.1:3001/healthz` | HTTP 200 + `{"status":"ok"}` (liveness). Nota: un GET pelado a `/mcp` responde **405 por diseño** (REQ-MT-002) — prueba que el server vive y rutea, pero el check de liveness es `/healthz` |
 | 9 | `~/.local/bin/mcp-server --version` | `v0.3.0` |
 | 5b | `sudo reboot` → esperar → `systemctl --user is-active mcp-appointments-crm` | `active` (sobrevive reboot) |

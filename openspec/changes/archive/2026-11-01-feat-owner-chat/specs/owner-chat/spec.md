@@ -152,7 +152,7 @@ La persona owner MUST NOT ejecutar por chat la purga de cuentas (`purge-inactive
 
 ### Requirement: (S5) El runbook de operador fija Transfer Ownership, `messenger_platform` y la cascada
 
-El cambio MUST documentar la secuencia de operador: (1) Transfer Ownership del owner demo `+5491100000000` al teléfono real `+5492617132740` por la TUI de administración; (2) `update_business_profile` con `messenger_platform: "whatsapp"` y `messenger_id` = número del negocio; (3) re-ejecución de la opción 7 "Configurar Hermes" para re-aplicar la skill v1.1. El documento MUST fijar las post-condiciones verificables de cada paso, MUST declarar la restricción de orden (Transfer Ownership antes de cualquier paso que persista el teléfono del owner en la config de Hermes) y MUST NOT requerir código nuevo.
+El cambio MUST documentar la secuencia de operador: (1) Transfer Ownership del owner demo `+5491100000000` al teléfono real `<owner-phone>` por la TUI de administración; (2) `update_business_profile` con `messenger_platform: "whatsapp"` y `messenger_id` = número del negocio; (3) re-ejecución de la opción 7 "Configurar Hermes" para re-aplicar la skill v1.1. El documento MUST fijar las post-condiciones verificables de cada paso, MUST declarar la restricción de orden (Transfer Ownership antes de cualquier paso que persista el teléfono del owner en la config de Hermes) y MUST NOT requerir código nuevo.
 
 #### Scenario: Post-condiciones verificables
 

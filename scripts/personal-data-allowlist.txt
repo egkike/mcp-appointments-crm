@@ -1,0 +1,66 @@
+# Sanctioned fixtures for scripts/check-personal-data.sh
+#
+# One exact token per line; blank lines and everything after `#` are ignored.
+# Token kinds: phone:<+54...>  ip:<a.b.c.d>  home:<account-name>
+#
+# NEVER add a real value here. The allowlist keeps the guard green for
+# synthetic fixtures; it does not authorize publishing real data. If a value is
+# real, replace it in the document with a placeholder instead:
+#   <owner-phone>  <homelab-tailscale-ip>  <homelab-vm>  <user>  <repo-root>
+
+# --- Phone numbers: synthetic +54 9 11 sequences used by tests and docs ------
+phone:+5490000000000
+phone:+5491100000000
+phone:+5491100000001
+phone:+5491100000002
+phone:+5491100000003
+phone:+5491100000009
+phone:+5491100000011
+phone:+5491100000022
+phone:+5491100000099
+phone:+5491100000100
+phone:+5491100000101
+phone:+5491100000102
+phone:+5491100000500
+phone:+5491100000777
+phone:+5491100000888
+phone:+5491100001111
+phone:+5491100002222
+phone:+5491100003333
+phone:+5491100009999
+phone:+5491100099999
+phone:+5491100100001
+phone:+5491100100002
+phone:+5491100888888
+phone:+5491100999999
+phone:+5491111111111
+phone:+5491112345678
+phone:+5491122334401
+phone:+5491122334402
+phone:+5491122334455
+phone:+5491155554444
+phone:+5491199999999
+phone:+5492222222222
+phone:+5493999999999
+
+# --- Private / overlay addresses -------------------------------------------
+# Docs and tests use these as generic, non-routable examples in host-agnostic
+# prose (loopback-validation cases, bind-failure fixtures).
+ip:192.168.1.1
+ip:192.168.1.5
+ip:10.0.0.1
+
+# --- Generic home accounts used by tests and host-agnostic docs ------------
+home:user
+home:users
+home:owner
+home:op
+home:operator
+home:operador
+home:demo
+home:runner
+home:example
+home:x
+home:secret
+home:tu-usuario
+home:your-user
