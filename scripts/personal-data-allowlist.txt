@@ -51,6 +51,10 @@ ip:192.168.1.5
 ip:10.0.0.1
 
 # --- Generic home accounts used by tests and host-agnostic docs ------------
+# These are single generic words on purpose: the guard skips the account name
+# wholesale, so a REAL account that happens to be spelled like one of them
+# (a person actually named "demo") would scan clean. Accepted surface, not a
+# licence to widen the list.
 home:user
 home:users
 home:owner

@@ -27,6 +27,11 @@ cd "$ROOT" || exit 2
 
 ALLOWLIST="scripts/personal-data-allowlist.txt"
 SELF="scripts/check-personal-data.sh"
+# The guard's own test spells out one concrete sample per class, so it carries
+# the very patterns this scan rejects — same rationale as skipping this script,
+# whose regexes are literals too. Its sandbox copies the real allowlist, so a
+# sample added to the allowlist would make the owning case fail.
+SELFTEST="scripts/tests/check_personal_data_test.sh"
 
 if [[ ! -f "$ALLOWLIST" ]]; then
   echo "check-personal-data: missing $ALLOWLIST" >&2
@@ -66,7 +71,7 @@ trap 'rm -f "$FILELIST"' EXIT
 
 git ls-files -z 2>/dev/null | tr '\0' '\n' \
   | grep -E '\.(md|markdown|go|sh|ya?ml|json|tmpl|txt|service|plist|toml|editorconfig)$' \
-  | grep -vE "^(go\.sum|${SELF}|${ALLOWLIST})$" > "$FILELIST"
+  | grep -vE "^(go\.sum|${SELF}|${SELFTEST}|${ALLOWLIST})$" > "$FILELIST"
 
 findings=0
 
@@ -88,13 +93,16 @@ while IFS= read -r file; do
     report "$file" "$line" "phone" "$(mask_phone "$normalized")"
   done < <(grep -noE '\+54[0-9][0-9 ()-]{7,16}[0-9]' "$file" 2>/dev/null)
 
-  # 2. RFC1918 and Tailscale CGNAT (100.64.0.0/10) addresses.
+  # 2. RFC1918 and Tailscale CGNAT (100.64.0.0/10) addresses. Each alternative
+  #    spells out its own octet count: a shared suffix would produce a
+  #    five-octet pattern for the two-octet prefixes (172.16/12, 100.64/10) and
+  #    never match them at all.
   while IFS=: read -r line token; do
     [[ -z "${token:-}" ]] && continue
     ip="$(printf '%s' "$token" | sed 's/^[^0-9]*//')"
     [[ -n "${ALLOWED[ip:$ip]:-}" ]] && continue
     report "$file" "$line" "private-ip" "$(mask_ip "$ip")"
-  done < <(grep -noE '(^|[^0-9.])(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|(10|172\.(1[6-9]|2[0-9]|3[01])|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})' "$file" 2>/dev/null)
+  done < <(grep -noE '(^|[^0-9.])(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3}|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3})' "$file" 2>/dev/null)
 
   # 3. Absolute home-directory paths.
   while IFS=: read -r line token; do
