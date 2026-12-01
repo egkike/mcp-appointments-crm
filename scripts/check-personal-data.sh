@@ -67,11 +67,31 @@ mask_path() {
 }
 
 FILELIST="$(mktemp)" || exit 2
-trap 'rm -f "$FILELIST"' EXIT
+TRACKED="$(mktemp)" || exit 2
+trap 'rm -f "$FILELIST" "$TRACKED"' EXIT
 
-git ls-files -z 2>/dev/null | tr '\0' '\n' \
+# Fail closed: a guard that cannot enumerate the tree must never report clean.
+# `set -u` without `-e` would let a failing `git ls-files` leave an empty list
+# and exit 0, which turns every future run into a silent no-op. The raw list is
+# staged in a file, never a shell variable: command substitution drops NUL
+# bytes, which would fuse every path into one unusable line.
+if ! git ls-files -z 2>/dev/null > "$TRACKED"; then
+  echo "check-personal-data: git ls-files failed in $ROOT — refusing to report clean" >&2
+  exit 2
+fi
+if [[ ! -s "$TRACKED" ]]; then
+  echo "check-personal-data: no tracked files in $ROOT — refusing to report clean" >&2
+  exit 2
+fi
+
+tr '\0' '\n' < "$TRACKED" \
   | grep -E '\.(md|markdown|go|sh|ya?ml|json|tmpl|txt|service|plist|toml|editorconfig)$' \
   | grep -vE "^(go\.sum|${SELF}|${SELFTEST}|${ALLOWLIST})$" > "$FILELIST"
+
+if [[ ! -s "$FILELIST" ]]; then
+  echo "check-personal-data: scanned no file in $ROOT — refusing to report clean" >&2
+  exit 2
+fi
 
 findings=0
 
