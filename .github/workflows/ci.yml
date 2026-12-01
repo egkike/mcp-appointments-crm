@@ -67,8 +67,22 @@ jobs:
             # starvation-prone macOS runner pool (reproductor-musica doctrine,
             # issue #66 there); darwin COMPILATION stays gated on every Go
             # PR via the cross-builds in the ci job.
+            #
+            # Narrowed to what the smoke actually consumes — it builds the
+            # binary, stages setup/service + setup/templates + scripts/backup.sh
+            # and runs scripts/install.sh, which seeds backup.sh and
+            # uninstall.sh. A guard or a unit test under scripts/ cannot change
+            # that path, and waking the scarce macos-15 pool for them is what
+            # left the squash-merge commit of PR #303 red on GitHub runner
+            # capacity alone: zero steps executed, runner never acquired,
+            # annotation "Due to capacity constraints, jobs targeting macOS
+            # arm64 runners may experience longer queue times".
             installer:
-              - 'scripts/**'
+              - 'scripts/install.sh'
+              - 'scripts/uninstall.sh'
+              - 'scripts/backup.sh'
+              - 'scripts/tests/macos_smoke_test.sh'
+              - 'scripts/tests/lib/**'
               - 'setup/**'
               - 'go.mod'
               - 'go.sum'
